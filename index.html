@@ -90,21 +90,101 @@
 
 // }
 
-for(let i = 1; i <= 100; i++){
-    if(i % 5 === 0 && i % 2 === 0){
-        console.log(i + "- MARMENINO");
+// for(let i = 1; i <= 100; i++){
+//     if(i % 5 === 0 && i % 2 === 0){
+//         console.log(i + "- MARMENINO");
     
-    } else if(i % 5 === 0){
-        console.log(i + " - MENINO");
+//     } else if(i % 5 === 0){
+//         console.log(i + " - MENINO");
 
-    } else if(i % 2 === 0){
-        console.log(i + " - MAR");
-    }
+//     } else if(i % 2 === 0){
+//         console.log(i + " - MAR");
+//     }
 
-}
+// }
+
+
+// function greet(name){
+//     alert("Hello, " + name + "!");
+
+// }
+ 
+// greet("Sarah");
+// greet("Pedro");
+
+// function sum(a, b){
+//     alert(a + b);
+
+// }
+
+// sum(5, 10);
+// sum(8, 12);
+
+
+// function number(x){
+//    if(x < 0){
+//     alert("O número é negativo");
+//    } else if(x % 2 == 0){
+//         alert("Par");
+
+//    } else {
+//         alert("Ímpar");
+
+//     }
+// }
+
+// number(5);
+
+// function create(name){
+//     return "Hello, " + name + "!";
+// }
+
+// const result = create("Sarah");
+
+// alert(result);
 
 
 
-        </script>
+// function number(x){
+//     if(x % 2 == 0){
+//         return alert("Par");
+
+//     }
+
+//     alert("Ímpar");
+
+//  }
+
+// number(4);
+
+
+
+function greet() {
+        const name = prompt('Digite seu nome:');
+
+        if (name === '') {
+          return alert(
+            'Olá! Seja bem vindo ao Code Cash.'
+          );      
+        } else if (name === null) {
+          return alert ('Operação cancelada.');
+        } else if (!isNaN(Number(name))) {
+          alert('Digite um valor válido.');
+          return greet();
+        }
+        
+        alert(`Olá, ${name}! Seja bem vindo ao Code Cash.`);
+      }
+
+      greet();
+
+
+
+
+
+
+
+
+        </script> 
     </head>
 </html>
