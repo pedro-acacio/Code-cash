@@ -218,6 +218,8 @@
         check: () => {
           window.alert(`Saldo atual: R$ ${balance}`);
         },
+
+
         deposit: () => {
           const deposit = prompt('Valor do depósito');
 
@@ -239,6 +241,8 @@
             value: Number(deposit)
           };
         },
+
+
         cashOut: () => {
           const cashout = prompt('Valor do saque');
 
@@ -252,6 +256,16 @@
             return operations.cashOut();
           }
 
+            if (balance === 0) {
+                window.alert('Saldo insuficiente.');
+                return operations.cashOut();
+          }
+
+          if (Number(cashout) > balance) {
+            window.alert('Saldo insuficiente.');
+            return operations.cashOut();
+          }
+
           balance = balance - Number(cashout);
           window.alert(`Saldo atual: R$ ${balance}`);
 
@@ -260,6 +274,8 @@
             value: Number(cashout)
           };
         },
+
+
         statement: () => {
           if (statement.length === 0) {
             return window.alert('Nenhuma transação registrada.');
@@ -273,17 +289,22 @@
 
           window.alert(text);
         },
+
+
         exit: () => {
-          window.alert('Foi um prazer atendê-lo. Até logo!');
-          repeat = false;
+            window.alert('Foi um prazer atendê-lo. Até logo!');
+            repeat = false
+    
         },
+
+
         invalid: () => {
           window.alert('Operação inválida.');
         }
       }
 
       while (repeat) {
-        const operation = Number(prompt(`
+        const operation = (prompt(`
           Escolha uma operação:
   
           1. Consultar
@@ -292,8 +313,12 @@
           4. Extrato
           5. Sair
         `));
-  
-        switch (operation) {
+
+        if(operation === null){
+            window.alert('Operação cancelada.');
+            repeat = false;
+        }else{
+            switch (Number(operation)) {
           case 1:
             operations.check();
             break;
@@ -311,13 +336,13 @@
             break;
           default:
             operations.invalid();
+        } 
         }
+  
+        
       }
 
-      
 
-git commit -m "Adicionar historico de transacoes"
-git push
 
         </script> 
     </head>
